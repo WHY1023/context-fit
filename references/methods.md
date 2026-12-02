@@ -1,13 +1,13 @@
-# 语境适配的方法来源
+# Research and project notes
 
-这些论文和项目分别处理选材、补足指代、解释术语和组织文档。下面区分原作者做过的工作，以及可以借到日常写作中的做法。
+[简体中文](methods.zh-CN.md) · [User guide](../README.md)
 
-| 论文或项目 | 作者怎样做 | 在实际写作中怎样用 |
+| Source | What the authors or maintainers did | How it informs Context Fit |
 | --- | --- | --- |
-| [Zhong 等，QMSum，NAACL 2021](https://aclanthology.org/2021.naacl-main.472/) · [项目数据](https://github.com/Yale-LILY/QMSum) | 为会议记录设计不同问题，具体问题带有对应的发言片段。论文考察先定位片段、再作摘要的方法。 | 从同一份纪要写出两个版本时，分别找“导师现在需要决定什么”和“接手的人下一步做什么”的依据。保留后续发言中对早先提议的修订。 |
-| [Choi 等，Decontextualization，TACL 2021](https://aclanthology.org/2021.tacl-1.27/) | 给定原句及上下文，把句子改写到可独立理解，同时保持原意。标注材料来自维基百科。 | 将段落搬到海报或邮件时，从原文找回代词指向的对象、比较基准和适用范围。目标位置已写清的内容可以省略。 |
-| [August 等，Know Your Audience，CHI 2024](https://doi.org/10.1145/3613904.3642289) | 三项被试内研究比较了不同科学摘要的阅读体验。主题陌生的读者往往更喜欢简单表述；熟悉主题的读者在过度简化的摘要中容易忽略研究局限等细节。 | 按对方对这个主题已知什么来调节解释深度。跨专业同学可能熟悉统计方法，却第一次见某个测量指标。保留会改变其判断的专业细节。 |
-| [Wu 等，Elaborative Simplification，EMNLP 2023](https://aclanthology.org/2023.emnlp-main.336/) | 将简化文本中新增的解释与它回答的隐含问题配对，研究作者在什么位置补什么信息。 | 写下术语时先想读者会在哪一步卡住。需要理解一个指标的方向，就解释数值变大意味着什么；需要知道怎样测量，再交代测量过程。 |
-| [Diátaxis](https://diataxis.fr/start-here/) · [JupyterHub 文档](https://jupyterhub.readthedocs.io/en/stable/) | Diátaxis 按学习、完成任务、查阅和理解区分文档用途。JupyterHub 的首页提供相应的文档入口。 | 同一位同学第一次操作需要起点与可见结果，再次执行需要步骤，核对配置需要准确字段，讨论方法选型则需要理由。按当下任务取舍。 |
+| [Zhong et al., QMSum, NAACL 2021](https://aclanthology.org/2021.naacl-main.472/) · [Dataset](https://github.com/Yale-LILY/QMSum) | Asked different questions of the same meeting transcripts, linked specific questions to relevant turns, and studied a method that locates passages before summarizing them. | Return to the original notes separately for “What does the advisor need to decide?” and “What should the next researcher do?” Include later turns that revise the initial proposal. |
+| [Choi et al., Decontextualization, TACL 2021](https://aclanthology.org/2021.tacl-1.27/) | Annotators rewrote sentences from Wikipedia so that each could be interpreted on its own while preserving its meaning in the original passage. | When moving a sentence onto a poster, recover its subject, comparison, and scope. A table header that supplies the same information lets a row label stay short. |
+| [August et al., Know Your Audience, CHI 2024](https://doi.org/10.1145/3613904.3642289) | Three within-subjects studies compared how people read scientific summaries. Readers unfamiliar with a topic tended to have a better experience with simpler text. Highly familiar readers could overlook details such as limitations in overly simple summaries. | Use what the reader knows about this topic. A collaborator may know the statistics well and still need one sentence explaining an instrument. Keep details that could affect their judgment. |
+| [Wu et al., Elaborative Simplification, EMNLP 2023](https://aclanthology.org/2023.emnlp-main.336/) | Paired explanations added during simplification with the implicit questions they answer to study what writers elaborate on and where. | Someone interpreting a metric may need to know which direction is better. Someone reproducing it may need to know exactly how it was computed. Supply the explanation that answers the present question. |
+| [Diátaxis](https://diataxis.fr/start-here/) · [JupyterHub documentation](https://jupyterhub.readthedocs.io/en/stable/) | Diátaxis distinguishes learning, accomplishing a task, looking up technical details, and understanding a concept. JupyterHub offers documentation entry points for these needs. | A lab newcomer needs a starting point and a sign of success. The same person returning to check a configuration may need only one field. A design discussion calls for the reason behind the choice. |
 
-这些研究分别考察了会议、百科句子和科学文本等材料。这里将其方法用于更广的写作场景；表中论文的实验结果只适用于各自研究的任务。
+The papers study particular materials, including meeting transcripts, encyclopedia sentences, and scientific summaries. Context Fit borrows their methods for other writing tasks. The reported evaluations apply to the original tasks.

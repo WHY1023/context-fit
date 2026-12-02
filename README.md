@@ -1,36 +1,92 @@
-# context-fit · 语境适配
+# Context Fit
 
-组会上大家都知道“第二组”指什么。把这三个字照搬进导师邮件、论文图注或实验交接，读者就得猜。`context-fit` 是一个通用写作技能，用于把已有材料写给新的读者，或放进新的位置。它会沿用目标场景的叫法，挑出当前问题需要的事实，并保留影响判断的条件。
+**English** · [简体中文](README.zh-CN.md)
 
-## 一个研究生的实验记录，四种写法
+“Run B improved” makes sense to the people who attended your lab meeting. A poster reader needs to know what changed and compared with what. A labmate repeating the experiment needs the configuration name. Context Fit is a Codex skill for turning the same source material into writing that each reader can use, while keeping the facts and their limits intact.
 
-假设你在研究短期客流预测。方法节把完整模型称为“双源模型”，两路输入分别是历史客流和天气。组会上师兄问“天气这一路值得留吗？”，你手里的记录是：
+[Quick start](#quick-start) · [Worked example](#one-experiment-four-destinations) · [More scenarios](#more-scenarios) · [Prompt guide](#writing-a-prompt) · [Troubleshooting](#troubleshooting) · [Research notes](references/methods.md)
 
-> 同一验证集，同一随机种子。完整模型的平均绝对误差为 12.4 人次，仅移除天气输入后为 13.1 人次。配置分别是 `flow_wx` 和 `flow_only`。组里还留有一轮实验额度，导师尚未决定用来更换随机种子还是延长预测时段。
+## Quick start
 
-| 写给谁，放在哪里 | 可以直接用的文字 |
+### 1. Install the skill
+
+In a Codex chat with the built-in skill installer, send this request:
+
+```text
+Use $skill-installer to install https://github.com/WHY1023/context-fit.
+The skill is at the repository root (path .). Use context-fit as the installation name.
+```
+
+On macOS or Linux, you can also run the bundled installer from a terminal with Python 3. Choose either installation method. The command resolves the skills directory from your Codex settings, including a custom `CODEX_HOME`.
+
+```sh
+python3 "${CODEX_HOME:-$HOME/.codex}/skills/.system/skill-installer/scripts/install-skill-from-github.py" \
+  --repo WHY1023/context-fit --path . --name context-fit
+```
+
+### 2. Try a first request
+
+After installation, open a new Codex chat and paste the whole example. The numbers are illustrative.
+
+```text
+Use $context-fit to write one standalone caption for a graduate research poster.
+Our methods section calls flow_wx the “dual-source model.” It uses ridership history
+and weather. flow_only uses ridership history alone. On the same validation set,
+with one random seed, mean absolute error was 12.4 and 13.1 passenger trips,
+respectively. Visitors will see the caption without the methods section.
+```
+
+One suitable caption:
+
+> On the same validation set, the dual-source model using ridership history and weather had a mean absolute error of 12.4 passenger trips, compared with 13.1 using ridership history alone (one random seed).
+
+The reader can identify both inputs and the comparison from the caption. The single-seed qualification stays with the result. To try a different destination, ask for a two-line reproduction note using both configuration names.
+
+## One experiment, four destinations
+
+Suppose your lab can afford one more round of experiments. Your advisor is deciding between repeating the comparison above with a new random seed and testing a longer forecast horizon. Here is how the same evidence can serve four readers.
+
+| Destination | Ready-to-use wording |
 | --- | --- |
-| 组会投影片标题 | 这次验证中，加入天气输入后，客流预测平均少错 0.7 人次 |
-| 发给导师，请她决定下一轮实验 | 老师，同一种子下，加入天气后验证误差从 13.1 降到了 12.4 人次。我想用剩下的一轮额度换个种子再比较，看看结果是否一致。您希望优先做这个，还是延长预测时段？ |
-| 论文的消融结果段 | 在相同验证集和随机种子下，移除天气输入后，双源模型的平均绝对误差由 12.4 升至 13.1 人次。 |
-| 给接手复现的同学 | 双源模型对应 `flow_wx`，仅用历史客流对应 `flow_only`。复核这组数时沿用同一验证集和原随机种子，两个配置的平均绝对误差依次为 12.4 和 13.1 人次。 |
+| Lab meeting slide title | Adding weather reduced average ridership error by 0.7 passenger trips in this validation run |
+| Email asking an advisor for a decision | With the same seed, adding weather reduced validation error from 13.1 to 12.4 passenger trips. I’d use our remaining round to repeat the comparison with a new seed. Would you prioritize that check or test a longer forecast horizon? |
+| Ablation paragraph in a paper | On the same validation set and with the same random seed, removing weather from the dual-source model increased mean absolute error from 12.4 to 13.1 passenger trips. |
+| Handoff to the student reproducing the result | Use `flow_wx` for the dual-source model and `flow_only` for the history-only model. Reuse the validation split and random seed from the original run. The corresponding mean absolute errors were 12.4 and 13.1 passenger trips. |
 
-复现的人要能找到配置，导师需要知道现在有什么选择，单看投影片的人则要能认出比较对象。四处都只报告这一次比较。
+The slide leads with the observed difference. The email leaves the decision with the advisor. The paper uses the name readers learned in the methods section. The handoff preserves the identifiers someone can search for.
 
-## 实验室之外也用得上
+## More scenarios
 
-| 场景与原材料 | 适配后的文字 |
+| Situation and source material | What the reader sees |
 | --- | --- |
-| **跨专业读书会。** 笔记写着“按受试者划分，同一个人的全部记录只进入一个集合”。给第一次接触这种评估的同学讲清它回答什么问题。 | “我们想知道方法用在新参与者身上表现如何，所以把每个人的全部记录放在同一组。测试时遇到的每一个人，训练时都没见过。” |
-| **助教答疑。** 教学群里说“第二次作业周五 18:00 前交课程平台；想展示的同学另带一页图”。写给全班的通知。 | “第二次作业请于周五 18:00 前提交到课程平台。打算参加课堂展示的同学，请另外准备一页图。” |
-| **课题组交接。** 手册要求先在预约页登记样品，再凭系统分配的编号送样。新人问“第一次送样怎么做”，熟手问“编号什么时候能拿到”。 | 给新人：“先在预约页登记样品，拿到系统分配的编号后，凭编号送样。” 给熟手：“样品编号在完成登记后分配。” |
+| **Cross-disciplinary reading group.** The paper uses a participant-level split. Every record from a participant belongs to one partition. A visitor asks what that evaluates. | “We want to know how well the method works for a new participant. We keep each person’s records together, so nobody in the test set appeared in training.” |
+| **Teaching assistant announcement.** Assignment 2 is due on the course platform by Friday at 18:00. Students who plan to present also need a one-page figure. | “Please submit Assignment 2 on the course platform by 18:00 on Friday. If you plan to present in class, please also prepare a one-page figure.” |
+| **Lab onboarding and lookup.** The manual says to register a sample on the booking page and use its assigned ID when submitting it. | For a first submission: “Register your sample on the booking page, then use the assigned ID when you submit it.” For a returning labmate asking when IDs are assigned: “You get the sample ID after registration.” |
+| **Reviewing an existing poster.** A draft caption says “Group 2 did better.” The experiment and values are those in the quick start. | “Group 2” requires the missing methods section, and “better” leaves the metric unclear. Replace the caption with the comparison in the quick start. In a table headed “Mean absolute error (passenger trips),” a row label such as “History + weather” is enough. |
 
-## 怎么用
+## Writing a prompt
 
-把原材料和目标位置一起交给技能即可。有现稿时，附上相邻段落、表头或对方上一封邮件，通常比只说“写得正式一点”更有帮助。
+Give the skill the source and the place where the answer will appear. Add the reader’s question when it changes what to include. A paragraph beside a figure, the advisor’s previous email, or the existing name of a method often supplies enough context.
 
-> 用 $context-fit 把这段组会记录整理成发给导师的邮件。导师参加了上半场，只需告诉她下半场留下哪个决定，以及两个选项各有什么依据。
+```text
+Use $context-fit to turn [source material] into [destination and format].
+The reader already knows [relevant background] and needs to [understand or do what].
+Preserve [specific names, conditions, or identifiers]. Write in [language].
+Source: [paste the material or point to files in the workspace]
+```
 
-> 用 $context-fit 审一下这张海报的图注。来参观的同学没看过论文，请把“第二组”和“比之前好”改成脱离正文也能读懂的表述。
+For several versions, name each destination and provide the original source once. For a review, include the draft *and* its location. For a direct edit, specify the file or passage to change. You can give instructions in one language and request the deliverable in another.
 
-[技能说明](SKILL.md) · [相关论文、开源项目与方法来源](references/methods.md)
+## Troubleshooting
+
+| Symptom | What to do |
+| --- | --- |
+| Codex cannot find `$context-fit` | Open a fresh chat after installation and check the spelling. The installed folder should be named `context-fit` and contain `SKILL.md` directly inside it. |
+| The installer reports that the destination already exists | Check the existing skill in a new chat. The installer leaves that copy in place. |
+| A draft repeats internal run names or guesses what they mean | Supply the methods paragraph or the configuration mapping. If the mapping is unknown, ask for the sentences that can be written from the confirmed facts. |
+| Different audiences receive nearly identical summaries | Say what each reader must do next. “Choose the next experiment” and “repeat this run” give the skill different reasons to select details. |
+
+## Further reading
+
+- [Skill instructions](SKILL.md) explain how the skill selects evidence, resolves names, and reviews a draft in place.
+- [Research and project notes](references/methods.md) connect those choices to QMSum, sentence decontextualization, audience studies, elaborative simplification, and the Diátaxis documentation framework.

@@ -1,32 +1,34 @@
 ---
 name: context-fit
-description: 通用语境适配。将信息从原场景带入新的受众、用途或载体时，按目标上下文选择称谓、信息顺序、细节和表达形式。适用于跨场景起草、改写，以及检查一段文字放在当前位置是否合适。
+description: Adapt existing material to a new audience, purpose, or place of use. Use for drafting several versions from the same source, resolving internal names in public-facing text, and reviewing whether a passage makes sense where a reader will encounter it. 适用于跨场景改写、按读者选择细节，以及审阅现稿的语境与指代。
 ---
 
-# 语境适配
+# Context Fit
 
-先读信息要放进去的地方。可能是某个按钮旁的一行字、一封回复里的第二段、一张表的行名，或交班时要讲的一句话。结合相邻内容、已有术语和读者接下来要做的事，决定这个位置最需要表达什么。用户给定的名称、语言、篇幅和格式优先。
+[中文说明](SKILL.zh-CN.md) · [User guide](README.md)
 
-## 从原材料到成品
+Read the destination first. Look at the text around the insertion point, the terms already in use, and what the reader came to do. A button label, a paragraph in a reply, a table row, and a spoken handoff each give the reader different clues. Follow the requested language, names, length, and format. Otherwise use the language of the destination.
 
-**先找这段话要回答的问题。** 收件人要做决定、回查一个值，还是学会第一次操作？遇到长记录，从能回答这个问题的原话、数据或决定取材，连同后来改变结论的条件一起读。要写多个版本时，各自回到原材料选取依据；上一版可能已删去下一位读者需要的细节。
+## Working from source material
 
-**认清说的是谁、发生了什么。** 对照来源，理清内部代号、简称、角色和目标场景中实体的对应关系。把相对说法放回原来的时间和地点理解。比如将周一的“明天”写入长期公告时，按已知日期写清是哪一天；日期未知且会影响行动时，单独向用户确认。
+**Find the question this version must answer.** Is the reader choosing an experiment, looking up a value, or trying a procedure for the first time? In a long source, locate the evidence for that question, including later remarks that qualify an earlier decision. For multiple versions, select material from the original for each one. A detail omitted from a slide may be the very thing a colleague needs in a handoff.
 
-**选择读者认得、用得上的叫法。** 在操作指南中照录界面上实际可见的按钮文字，在商务回复中用双方约定的交付物名称，在论文中用方法节已定义的术语。读者需要检索或执行时保留原始标识，必要时与通俗名称并列。相同对象在同一位置有多个合理叫法时，选最能说明当前关系的一个。
+**Identify the referents.** Use the source to connect shorthand, roles, and run names to the things they describe. Resolve relative dates and places in their original setting. If a Monday message says “tomorrow,” use the actual date in a durable notice when it is known. Ask for a missing date when different interpretations change what someone should do.
 
-**找出读者在哪一步需要解释。** 根据对方已用的术语、此前的提问或目标文档判断他熟悉什么。同一位专家也可能刚接触相邻领域。缺少背景时，补一句能回答眼前疑问的解释；需要回查文献的读者可以同时看到原术语。读者已经掌握的概念直接使用。
+**Choose a name the reader can use.** Quote visible interface labels in instructions. Use the agreed deliverable name in a client reply and the method name defined in a paper. Retain exact identifiers where someone must search, reproduce, or execute something. Pair an identifier with a readable name when both functions matter.
 
-**决定写多少、先写什么。** 只带入理解或行动所需的背景。已经读过上文的人可以承接前句，单独收到通知的人可能需要知道对象、日期和入口。给操作者写可执行的下一步，给决策者写待决定的事项及其影响，给记录的使用者留下日后辨认所需的条件。首次学习一个流程时，给出起点和可辨认的完成状态；熟手查阅时，可以短到一个参数名和取值。
+**Explain the point where this reader needs help.** Use wording the reader has used, their earlier question, or the destination document to infer what is familiar. An expert in one field can be new to a neighboring topic. Explain a term at the depth needed for the question. Keep its technical name when readers will use it to find the literature.
 
-**守住事实边界。** 保留会改变理解的范围、条件、单位、时间、责任归属和确定程度。来源里的建议、承诺和完成状态各有含义。背景不足时，能用准确且中性的描述就直接写；若两种解释会让读者采取不同动作，指出具体歧义。不要补造原因、入口、截止日期或兑现承诺的人。
+**Choose the lead and the level of detail.** Someone reading the preceding paragraph can follow a short reference. Someone receiving a forwarded message may need the object, date, and where to act. Give a decision maker the choice and its consequences. Give a first-time operator a starting point and a recognizable outcome. A returning operator looking up a setting may need only its exact key and value.
 
-## 写作与审阅
+**Preserve the facts that change the interpretation.** Carry over scope, conditions, units, timing, responsibility, and uncertainty where they matter. Preserve the difference between a proposal, a commitment, and completed work. Where context is incomplete, use a supported description or flag the specific ambiguity if it would change the reader's action. Source any added explanation, cause, or deadline from the supplied material or established context.
 
-起草或改写时，直接交付可放入目标位置的内容。若用户要多个版本，让各版本各自满足对应读者的需要。审阅现稿时，将原句放回实际位置，指出哪处会让读者认错对象、误解状态或无法行动，并给出可直接替换的文字；已有表述合适就保留。
+## Drafting and review
 
-抽出的标题、图注或转发消息要按实际可见范围来读。遇到“第二组”“提高了”或“如上所述”，从来源补回缺失的对象或比较基准；相邻表头已经解释清楚时保留短写。
+For a draft, deliver text that fits directly in the requested place. For a review, identify the phrase in its actual location, explain what the reader could misidentify or fail to do, and give a replacement. Keep text that already works.
 
-交付前从读者的位置读一次：只看他能看到的内容，能否辨认对象、理解这句话，或完成预期动作？再回看来源，确认删去的细节没有改变事实，补入的上下文有据可依。
+Read a detached caption, heading, or forwarded message with only the information its reader will see. Resolve “the second group” or “improved” from the source. A neighboring table header may already supply the missing comparison.
 
-[相关论文与项目](references/methods.md)记录了这些写作方法的出处和适用场景。
+Before delivering, read the finished passage as its intended reader. Can they identify the subject, interpret the statement, or take the expected action? Check any detail added or omitted that could change the answer.
+
+[Research and project notes](references/methods.md) document the methods behind these choices.
