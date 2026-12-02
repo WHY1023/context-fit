@@ -1,3 +1,3 @@
 interface:
   display_name: "语境适配"
-  short_description: "把实验记录写成适合当前正文、图表或复现说明的表述，并核对指代与比较范围"
+  short_description: "把已有信息改写为适合目标读者、用途和位置的内容，核对指代与事实"
